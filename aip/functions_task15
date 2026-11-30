@@ -1,0 +1,28 @@
+#define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
+#include <locale.h>
+
+double sum_after_max(int* X, int n)
+{
+    int i, pos = 0;
+    for (i = 1; i < n; i++)
+        if (X[i] > X[pos])
+            pos = i;
+
+    double sum = 0;
+    for (i = pos + 1; i < n; i++)
+        sum += double(X[i]) * X[i];
+    return sum;
+}
+
+int main()
+{
+    setlocale(LC_ALL, "Rus");
+    int K[7], i;
+    printf("Введите 7 целых чисел:\n");
+    for (i = 0; i < 7; i++)
+        if (scanf("%d", &K[i]) != 1)
+            return 1;
+    printf("Сумма квадратов: %.0f\n", sum_after_max(K, 7));
+    return 0;
+}
